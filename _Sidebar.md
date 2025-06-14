@@ -1,11 +1,13 @@
-- [Home](Home)
-- [Getting Started](Getting-Started)
+- **[Home](Home)**
+
+- **[Getting Started](Getting-Started)**
   - [Installation](Getting-Started#installation)
-  - [Register Services](Getting-Started#register-services)
+    - [Add the NuGet Package](Getting-Started#add-the-nuget-package)
+    - [Register Services](Getting-Started#register-services)
   - [Usage](Getting-Started#usage)
 
-- [Configuring Report Entity](Configuring-Report-Entity)
+- **[Configuring Report Entity](Configuring-Report-Entity)**
   - [Implement IReportEntity](Configuring-Report-Entity#implement-ireportentity)
   - [Attributes](Configuring-Report-Entity#attributes)
-  - [Offset-based pagination](Configuring-Report-Entity#offset-based-pagination-example)
-  - [Keyset-based pagination](Configuring-Report-Entity#keyset-based-pagination-example)
+  - [Offset-based pagination example](Configuring-Report-Entity#offset-based-pagination-example)
+  - [Keyset-based pagination example](Configuring-Report-Entity#keyset-based-pagination-example)
