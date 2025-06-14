@@ -1,6 +1,6 @@
 # Installation
 
-## 1. Add the NuGet Package
+## Add the NuGet Package
 
 Install **SimpQ** using the .NET CLI:
 
@@ -16,7 +16,7 @@ Or via the NuGet Package Manager in Visual Studio:
 
 > SimpQ targets **.NET 9**.
 
-## 2. Register Services
+## Register Services
 
 In your `Program.cs`, configure **SimpQ** by registering its services in the dependency injection container.
 
