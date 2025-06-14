@@ -8,7 +8,7 @@ Once your class implements `IReportEntity`, decorate its properties using the at
 
 | Attribute | Description | Notes |
 |----------|-------------|-------|
-| `Column(int dbType, string? name = null)` | Maps the property to a specific SQL column and its type. | `dbType` should be the integer value of a database type enum (e.g., SQL Server `SqlDbType.Int` → `8`). While SimpQ is agnostic to the enum source, consistency is expected across the project.<br>`name` is optional — defaults to the property name. |
+| `Column(int dbType, string? name = null)` | Maps the property to a specific SQL column and its type. | `dbType` should be the integer value of a database type enum (e.g., SQL Server `SqlDbType.Int` → `8`). While SimpQ is agnostic to the enum source, consistency is expected across the project.<br>`name` is optional and represents the column name in the SQL query — it defaults to the property name if not provided. |
 | `DefaultOrder(int priority = 0, OrderDirection direction = Ascending)` | Defines the default sort order if none is provided in the query. | Required when using offset pagination.<br>You can declare multiple default order columns, but be sure to set the `priority` to control the evaluation order. |
 | `KeysetPaginationKey(int priority = 0)` | Declares the property as a keyset pagination key field. | Required when using keyset pagination.<br>You can declare multiple keyset keys, and `priority` determines their sorting precedence. |
 | `AllowedToFilter` | Marks the property as filterable in queries. | Used for `filter.field` in incoming JSON. |
@@ -16,11 +16,68 @@ Once your class implements `IReportEntity`, decorate its properties using the at
 
 > ⚠️ **Important:** SQL column names and data types must match the `[Column]` attributes. Mismatches will cause runtime mapping errors.
 
-# Offset-based pagination
+# Offset-based pagination example
 
+```csharp
+public class Customer : IReportEntity {
+    [Column((int)SqlDbType.Int)]
+    public int Id { get; set; }
 
+    [Column((int)SqlDbType.VarChar, name: "FullName")]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public string Name { get; set; }
 
-# Keyset-based pagination
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    public string Address { get; set; }
 
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    public string Email { get; set; }
 
+    [Column((int)SqlDbType.Int)]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public int LoyaltyPoints { get; set; }
 
+    [Column((int)SqlDbType.DateTime)]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    [DefaultOrder]
+    public DateTime CreatedAt { get; set; }
+}
+```
+
+# Keyset-based pagination example
+
+```csharp
+public class Customer : IReportEntity {
+    [Column((int)SqlDbType.Int)]
+    [KeysetPaginationKey]
+    public int Id { get; set; }
+
+    [Column((int)SqlDbType.VarChar, name: "FullName")]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public string Name { get; set; }
+
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    public string Address { get; set; }
+
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    public string Email { get; set; }
+
+    [Column((int)SqlDbType.Int)]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public int LoyaltyPoints { get; set; }
+
+    [Column((int)SqlDbType.DateTime)]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public DateTime CreatedAt { get; set; }
+}
+```
