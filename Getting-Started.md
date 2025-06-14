@@ -1,4 +1,5 @@
 # Installation
+
 ## 1. Add the NuGet Package
 
 Install **SimpQ** using the .NET CLI:
@@ -41,3 +42,88 @@ builder.Services.Configure<SimpQOptions>(
 ```
 
 > The default value of `MaxFilterNestingLevel` is **2**. You can increase this limit if your application needs to support more deeply nested filter conditions.
+
+# Usage
+
+Create your model class that represents the columns of the query, and implement the `IReportEntity` interface.
+
+Use attributes to:
+
+- Declare SQL column types and names using `[Column]`
+- Enable filtering and sorting using `[AllowedToFilter]` and `[AllowedToOrder]`
+- Configure offset-based pagination using `[DefaultOrder]` to specify a default sort order
+- Configure keyset-based pagination using `[KeysetPaginationKey]` to specify keyset pagination keys
+
+Here’s a full example:
+
+```csharp
+public class Invoice : IReportEntity {
+    [Column((int)SqlDbType.Int, name: "TransactionId")]
+    [KeysetPaginationKey]
+    [DefaultOrder]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public int Id { get; set; }
+
+    [Column((int)SqlDbType.DateTime)]
+    [AllowedToFilter]
+    public DateTime Date { get; set; }
+
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    public string CashierName { get; set; } = default!;
+
+    [Column((int)SqlDbType.VarChar)]
+    [AllowedToFilter]
+    [AllowedToOrder]
+    public string ProductName { get; set; } = default!;
+
+    [Column((int)SqlDbType.Decimal)]
+    [AllowedToOrder]
+    public decimal Price { get; set; }
+}
+```
+
+> You can use both types of pagination in the same model.
+
+To execute queries with SimpQ, inject the `IReportQueryRaw` service into your controller (or class). Depending on your use case, you can choose between **offset-based** or **keyset-based** pagination. Regardless of the pagination strategy, you must define a base query that SimpQ will use to dynamically apply filtering, sorting, and pagination rules.
+
+Below is an example `InvoiceController` that handles both types:
+
+```csharp
+public class InvoiceController(IReportQueryRaw reportQueryRaw) : ControllerBase {
+    [HttpPost("GetOffset")]
+    public async Task<OffsetPagedQueryResult<Invoice>> GetOffset(OffsetPagedQueryParams request, CancellationToken cancellationToken) {
+        var rawQuery = """
+            SELECT
+                id.Id [TransactionId],
+                ih.[Date],
+                ih.CashierName,
+                id.ProductName,
+                id.Price
+            FROM InvoiceHeader ih
+            INNER JOIN InvoiceDetail id ON ih.Id = id.InvoiceHeaderId
+        """;
+
+        return await reportQueryRaw.ExecuteOffsetPagedQueryAsync<Invoice>(rawQuery, request, cancellationToken: cancellationToken);
+    }
+
+    [HttpPost("GetKeyset")]
+    public async Task<KeysetPagedQueryResult<Invoice>> GetKeyset(KeysetPagedQueryParams request, CancellationToken cancellationToken) {
+        var rawQuery = """
+            SELECT
+                id.Id [TransactionId],
+                ih.[Date],
+                ih.CashierName,
+                id.ProductName,
+                id.Price
+            FROM InvoiceHeader ih
+            INNER JOIN InvoiceDetail id ON ih.Id = id.InvoiceHeaderId
+        """;
+
+        return await reportQueryRaw.ExecuteKeysetPagedQueryAsync<Invoice>(rawQuery, request, cancellationToken: cancellationToken);
+    }
+}
+```
+
+> You must ensure the SQL columns names and types match the model's `[Column]` attributes — otherwise, the mapping will fail at runtime.
