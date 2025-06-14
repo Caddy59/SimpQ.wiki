@@ -18,63 +18,81 @@ Once your class implements `IReportEntity`, decorate its properties using the at
 
 # Offset-based pagination example
 
+This example demonstrates how to configure a report entity for offset-based pagination. It uses `[DefaultOrder]` to specify the fallback ordering when no order is provided in the request.
+
 ```csharp
 public class Customer : IReportEntity {
+    // Maps to the "Id" column in SQL. Not filterable or sortable.
     [Column((int)SqlDbType.Int)]
     public int Id { get; set; }
-
+    
+    // Maps to the "FullName" column in SQL.
+    // Allows filtering and ordering by "Name" in the query.
     [Column((int)SqlDbType.VarChar, name: "FullName")]
     [AllowedToFilter]
     [AllowedToOrder]
     public string Name { get; set; }
 
+    // Filterable column, maps directly to "Address".
     [Column((int)SqlDbType.VarChar)]
     [AllowedToFilter]
     public string Address { get; set; }
 
+    // Filterable column, maps directly to "Email".
     [Column((int)SqlDbType.VarChar)]
     [AllowedToFilter]
     public string Email { get; set; }
 
+    // Allows both filtering and ordering.
     [Column((int)SqlDbType.Int)]
     [AllowedToFilter]
     [AllowedToOrder]
     public int LoyaltyPoints { get; set; }
 
+    // Allows both filtering and ordering.
     [Column((int)SqlDbType.DateTime)]
     [AllowedToFilter]
     [AllowedToOrder]
-    [DefaultOrder]
+    [DefaultOrder] // Acts as the default sort field if no "order" is specified.
     public DateTime CreatedAt { get; set; }
 }
 ```
 
 # Keyset-based pagination example
 
+This example shows how to define a report entity suitable for keyset pagination. It uses `[KeysetPaginationKey]` to identify the column(s) that determine the position of the next page in the result set.
+
 ```csharp
 public class Customer : IReportEntity {
+    // Maps to the "Id" column in SQL. Not filterable or sortable.
     [Column((int)SqlDbType.Int)]
-    [KeysetPaginationKey]
+    [KeysetPaginationKey] // Used as the key for keyset pagination.
     public int Id { get; set; }
 
+    // Maps to the "FullName" column in SQL.
+    // Allows filtering and ordering by "Name" in the query.
     [Column((int)SqlDbType.VarChar, name: "FullName")]
     [AllowedToFilter]
     [AllowedToOrder]
     public string Name { get; set; }
 
+    // Filterable column, maps directly to "Address".
     [Column((int)SqlDbType.VarChar)]
     [AllowedToFilter]
     public string Address { get; set; }
-
+    
+    // Filterable column, maps directly to "Email".
     [Column((int)SqlDbType.VarChar)]
     [AllowedToFilter]
     public string Email { get; set; }
 
+    // Allows both filtering and ordering.
     [Column((int)SqlDbType.Int)]
     [AllowedToFilter]
     [AllowedToOrder]
     public int LoyaltyPoints { get; set; }
 
+    // Allows both filtering and ordering.
     [Column((int)SqlDbType.DateTime)]
     [AllowedToFilter]
     [AllowedToOrder]
