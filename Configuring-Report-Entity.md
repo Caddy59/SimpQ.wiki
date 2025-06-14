@@ -16,6 +16,8 @@ Once your class implements `IReportEntity`, decorate its properties using the at
 
 > ⚠️ **Important:** SQL column names and data types must match the `[Column]` attributes. Mismatches will cause runtime mapping errors.
 
+> 🧩 You can configure a single model to support both offset-based and keyset-based pagination by applying both `[DefaultOrder]` and `[KeysetPaginationKey]` attributes to appropriate properties.
+
 # Offset-based pagination example
 
 This example demonstrates how to configure a report entity for offset-based pagination. It uses `[DefaultOrder]` to specify the fallback ordering when no order is provided in the request.
