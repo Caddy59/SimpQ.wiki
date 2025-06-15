@@ -171,4 +171,70 @@ public sealed record KeysetPagedQueryParams : QueryParams {
 | `Next`         | `IReadOnlyDictionary<string, object>`| The key values from the last row of the previous page.                   |
 | `IsDescending` | `bool`                               | Whether results should be sorted in descending order. Default is `true`. |
 
+### `Select`
+
+Represents a single field to be included in the query's projection.
+
+```csharp
+public record Select {
+    public string Field { get; set; } = default!;
+}
+```
+
+| Property | Type     | Description                                              |
+|----------|----------|----------------------------------------------------------|
+| `Field`  | `string` | Name of the field to include in the SQL `SELECT` clause. |
+
+
+### `FilterCondition` (implements `IFilter`)
+
+Represents a simple field-level filter.
+
+```csharp
+public record FilterCondition : IFilter {
+    public string Field { get; set; } = default!;
+    public string Operator { get; set; } = default!;
+    public object Value { get; set; } = default!;
+}
+```
+
+| Property   | Type     | Description                                               |
+|------------|----------|-----------------------------------------------------------|
+| `Field`    | `string` | Name of the field to filter on.                           |
+| `Operator` | `string` | The operator to use (e.g., `"equals"`, `"less"`, `"in"`). |
+| `Value`    | `object` | The value to compare against.                             |
+
+### `FilterGroup` (implements `IFilter`)
+
+Allows grouping of filters using logical operators.
+
+```csharp
+public record FilterGroup : IFilter {
+    public string Logic { get; set; } = "and";
+    public IReadOnlyCollection<IFilter> Conditions { get; set; } = [];
+}
+```
+
+| Property     | Type                         | Description                                                              |
+|--------------|------------------------------|--------------------------------------------------------------------------|
+| `Logic`      | `string`                     | `"and"` or `"or"` — how to combine the filters.                         |
+| `Conditions` | `IReadOnlyCollection<IFilter>` | A list of filters (`FilterCondition` or nested `FilterGroup` instances). |
+
+### `Order`
+
+Represents an ordering instruction for a single field.
+
+```csharp
+public record Order {
+    public string Field { get; set; } = default!;
+    public string Direction { get; set; } = "asc";
+}
+```
+
+| Property   | Type     | Description                               |
+|------------|----------|-------------------------------------------|
+| `Field`    | `string` | Name of the field to sort by.             |
+| `Direction`| `string` | `"asc"` or `"desc"`. Default is `"asc"`.  |
+
+
 
