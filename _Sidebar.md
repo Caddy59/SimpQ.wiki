@@ -3,8 +3,12 @@
 - **[Getting Started](Getting-Started)**
   - [Installation](Getting-Started#installation)
     - [Add the NuGet Package](Getting-Started#add-the-nuget-package)
-    - [Register Services](Getting-Started#register-services)
+    - [Register Services](Getting-Started#register-the-sql-server-implementation)
+    - [Enable Filter Deserialization](Getting-Started#enable-filter-deserialization)
+    - [Customize with SimpQOptions](Getting-Started#optional-customize-simpq-with-simpqoptions)
   - [Usage](Getting-Started#usage)
+    - [Define a Report Entity](Getting-Started#usage)
+    - [Execute Queries](Getting-Started#execute-queries)
 
 - **[Configuring Report Entity](Configuring-Report-Entity)**
   - [Implement IReportEntity](Configuring-Report-Entity#implement-ireportentity)
