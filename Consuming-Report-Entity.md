@@ -138,6 +138,7 @@ public record QueryParams {
 
 ### `OffsetPagedQueryParams`
 
+Used for offset-based pagination, inherits from QueryParams.
 
 ```csharp
 public sealed record OffsetPagedQueryParams : QueryParams {
@@ -146,8 +147,28 @@ public sealed record OffsetPagedQueryParams : QueryParams {
 }
 ```
 
+| Property   | Type   | Description                                      |
+|------------|--------|--------------------------------------------------|
+| `Page`     | `int`  | 1-based index of the page to retrieve.           |
+| `PageSize` | `int`  | Number of results to return per page. Default is 25. |
+
+
 ### `KeysetPagedQueryParams`
 
-```csharp
+Used for keyset pagination, inherits from QueryParams.
 
+```csharp
+public sealed record KeysetPagedQueryParams : QueryParams {
+    public int PageSize { get; set; } = 25;
+    public IReadOnlyDictionary<string, object>? Next { get; set; }
+    public bool IsDescending { get; set; } = true;
+}
 ```
+
+| Property       | Type                                 | Description                                                              |
+|----------------|--------------------------------------|--------------------------------------------------------------------------|
+| `PageSize`     | `int`                                | Number of results per page.                                              |
+| `Next`         | `IReadOnlyDictionary<string, object>`| The key values from the last row of the previous page.                   |
+| `IsDescending` | `bool`                               | Whether results should be sorted in descending order. Default is `true`. |
+
+
