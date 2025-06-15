@@ -114,11 +114,11 @@ Task<KeysetPagedQueryResult<TEntity>> ExecuteKeysetPagedQueryAsync<TEntity>(stri
 
 Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
 
-## Request Models
+# Request Models
 
 SimpQ query methods accept structured request models that allow you to dynamically define filters, ordering, selected fields, and pagination. These models can be composed from the client (e.g., a frontend app) and serialized as JSON in an HTTP request.
 
-### `QueryParams`
+## `QueryParams`
 
 Base model used across all request types.
 
@@ -136,7 +136,7 @@ public record QueryParams {
 | `Filters` | `FilterGroup?`    | Optional. Logical grouping of one or more filters. Supports nesting.        |
 | `Order`   | `List<Order>?`    | Optional. One or more field-level ordering instructions.                    |
 
-### `OffsetPagedQueryParams`
+## `OffsetPagedQueryParams`
 
 Used for offset-based pagination, inherits from QueryParams.
 
@@ -153,7 +153,7 @@ public sealed record OffsetPagedQueryParams : QueryParams {
 | `PageSize` | `int`  | Number of results to return per page. Default is 25. |
 
 
-### `KeysetPagedQueryParams`
+## `KeysetPagedQueryParams`
 
 Used for keyset pagination, inherits from QueryParams.
 
@@ -171,7 +171,7 @@ public sealed record KeysetPagedQueryParams : QueryParams {
 | `Next`         | `IReadOnlyDictionary<string, object>`| The key values from the last row of the previous page.                   |
 | `IsDescending` | `bool`                               | Whether results should be sorted in descending order. Default is `true`. |
 
-### `Select`
+## `Select`
 
 Represents a single field to be included in the query's projection.
 
@@ -186,7 +186,7 @@ public record Select {
 | `Field`  | `string` | Name of the field to include in the SQL `SELECT` clause. |
 
 
-### `FilterCondition` (implements `IFilter`)
+## `FilterCondition` (implements `IFilter`)
 
 Represents a simple field-level filter.
 
@@ -204,7 +204,7 @@ public record FilterCondition : IFilter {
 | `Operator` | `string` | The operator to use (e.g., `"equals"`, `"less"`, `"in"`). |
 | `Value`    | `object` | The value to compare against.                             |
 
-### `FilterGroup` (implements `IFilter`)
+## `FilterGroup` (implements `IFilter`)
 
 Allows grouping of filters using logical operators.
 
@@ -220,7 +220,7 @@ public record FilterGroup : IFilter {
 | `Logic`      | `string`                     | `"and"` or `"or"` — how to combine the filters.                         |
 | `Conditions` | `IReadOnlyCollection<IFilter>` | A list of filters (`FilterCondition` or nested `FilterGroup` instances). |
 
-### `Order`
+## `Order`
 
 Represents an ordering instruction for a single field.
 
