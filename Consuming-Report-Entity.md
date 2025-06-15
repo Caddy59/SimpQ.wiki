@@ -236,5 +236,60 @@ public record Order {
 | `Field`    | `string` | Name of the field to sort by.             |
 | `Direction`| `string` | `"asc"` or `"desc"`. Default is `"asc"`.  |
 
+# Response Models
 
+SimpQ defines standardized result wrappers for both paged and unpaged queries.
 
+## `QueryResult<TEntity>`
+
+Base type for all results.
+
+```csharp
+public record QueryResult<TEntity> where TEntity : IReportEntity, new() {
+    public IReadOnlyCollection<TEntity> Data { get; init; }
+}
+```
+
+| Property | Type                          | Description                            |
+|----------|-------------------------------|----------------------------------------|
+| `Data`   | `IReadOnlyCollection<TEntity>`| Collection of entities from the query. |
+
+## `OffsetPagedQueryResult<TEntity>`
+
+Used when executing offset-based queries.
+
+```csharp
+public record OffsetPagedQueryResult<TEntity> : QueryResult<TEntity> {
+    public int CurrentPage { get; init; }
+    public int PageSize { get; init; }
+    public int PageCount { get; init; }
+    public int RowCount { get; init; }
+}
+```
+
+| Property      | Type   | Description                                                               |
+|---------------|--------|---------------------------------------------------------------------------|
+| `CurrentPage` | `int`  | Current page number (1-based).                                            |
+| `PageSize`    | `int`  | Number of records returned per page.                                     |
+| `PageCount`   | `int`  | Total number of pages (calculated from `RowCount` and page size).        |
+| `RowCount`    | `int`  | Total number of records matching the query (before paging).              |
+
+## `KeysetPagedQueryResult<TEntity>`
+
+Used when executing keyset-based queries.
+
+```csharp
+public record KeysetPagedQueryResult<TEntity> : QueryResult<TEntity> {
+    public int PageSize { get; init; }
+    public bool HasMore { get; init; }
+    public IReadOnlyDictionary<string, object?>? Next { get; init; }
+    public bool IsDescending { get; init; }
+}
+```
+
+| Property       | Type                                    | Description                                                                 |
+|----------------|-----------------------------------------|-----------------------------------------------------------------------------|
+| `PageSize`     | `int`                                   | Number of records returned.                                                 |
+| `HasMore`      | `bool`                                  | Indicates if there are more results after this page.                        |
+| `Next`         | `IReadOnlyDictionary<string, object?>?` | Key values of the last row — to be passed back as the `Next` input for the next query. |
+| `IsDescending` | `bool`                                  | Whether results were sorted in descending order.                            |
