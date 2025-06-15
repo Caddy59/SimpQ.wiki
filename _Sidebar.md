@@ -6,6 +6,7 @@
     - [Register Services](Getting-Started#register-the-sql-server-implementation)
     - [Enable Filter Deserialization](Getting-Started#enable-filter-deserialization)
     - [Customize with SimpQOptions](Getting-Started#optional-customize-simpq-with-simpqoptions)
+      - [SimpQOptions](Getting-Started#simpqoptions)
   - [Usage](Getting-Started#usage)
     - [Define a Report Entity](Getting-Started#usage)
     - [Execute Queries](Getting-Started#execute-queries)
