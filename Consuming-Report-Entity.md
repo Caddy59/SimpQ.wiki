@@ -58,7 +58,9 @@ public async Task<KeysetPagedQueryResult<Invoice>> GetKeyset(KeysetPagedQueryPar
 
 ## `ExecuteQueryAsync<TEntity>(string rawQuery, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Executes a non-paginated query and returns all matching records.
+Executes a non-paginated query against the provided `rawQuery`, applying filtering, ordering, and selection as specified in the `queryParams`.
+
+Use this method when you want to retrieve all matching records without pagination.
 
 ```csharp
 Task<QueryResult<TEntity>> ExecuteQueryAsync<TEntity>(string rawQuery, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)
@@ -73,11 +75,15 @@ Task<QueryResult<TEntity>> ExecuteQueryAsync<TEntity>(string rawQuery, QueryPara
 
 ## `ExecuteQueryAsync<TEntity>(string rawQuery, string rawInitSql, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+Executes a non-paginated query and allows executing a preparatory SQL statement before the main query via the `rawInitSql` parameter.
+
+Use `rawInitSql` to define a Common Table Expression (CTE), create temporary tables, or prepare intermediate results before executing the main `rawQuery`.
 
 ## `ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Executes an offset-based paginated query.
+Executes an offset-based paginated query using the provided `rawQuery` and applies filtering, ordering, and pagination parameters from `queryParams`.
+
+Use this method for classic page-based navigation (e.g., page 1, page 2, etc.), where `Page` and `PageSize` define the current view.
 
 ```csharp
 Task<OffsetPagedQueryResult<TEntity>> ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)
@@ -93,11 +99,15 @@ Task<OffsetPagedQueryResult<TEntity>> ExecuteOffsetPagedQueryAsync<TEntity>(stri
 
 ## `ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, string rawInitSql, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+Performs an offset-based paginated query and allows executing a preparatory SQL statement before the main query via the `rawInitSql` parameter.
+
+Use `rawInitSql` to define a Common Table Expression (CTE), create temporary tables, or prepare intermediate results before executing the main `rawQuery`.
 
 ## `ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Executes an offset-based paginated query.
+Executes a keyset-based paginated query using the provided `rawQuery`, returning a slice of results based on cursor-like key values from `queryParams`.
+
+Use this method when you need efficient pagination over large or changing datasets using stable key fields (e.g., `Id`, `CreatedAt`).
 
 ```csharp
 Task<KeysetPagedQueryResult<TEntity>> ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)
@@ -112,7 +122,9 @@ Task<KeysetPagedQueryResult<TEntity>> ExecuteKeysetPagedQueryAsync<TEntity>(stri
 
 ## `ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, string rawInitSql, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
 
-Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+Performs a keyset-based paginated query and allows executing a preparatory SQL statement before the main query via the `rawInitSql` parameter.
+
+Use `rawInitSql` to define a Common Table Expression (CTE), create temporary tables, or prepare intermediate results before executing the main `rawQuery`.
 
 # Request Models
 
