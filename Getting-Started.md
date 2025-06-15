@@ -18,7 +18,9 @@ Or via the NuGet Package Manager in Visual Studio:
 
 ## Register Services
 
-In your `Program.cs`, configure **SimpQ** by registering its services in the dependency injection container.
+To get started with SimpQ in your application, register its services in the dependency injection container inside `Program.cs`.
+
+### Register the SQL Server Implementation
 
 Use the following to register the SQL Server implementation and provide the connection string:
 
@@ -26,7 +28,9 @@ Use the following to register the SQL Server implementation and provide the conn
 builder.Services.AddSimpQSqlServer(connectionString);
 ```
 
-Next, register the `SimpQFilterJsonConverter` to enable deserialization of incoming filter requests via JSON. Add it to your JSON options configuration:
+### Enable Filter Deserialization
+
+To allow SimpQ to parse incoming filters from JSON (e.g., `FilterGroup` and `FilterCondition`), you must register the `SimpQFilterJsonConverter` in your `JsonOptions` configuration:
 
 ```csharp
 builder.Services.AddControllers().AddJsonOptions(opt => {
@@ -34,14 +38,37 @@ builder.Services.AddControllers().AddJsonOptions(opt => {
 });
 ```
 
-Optionally, you can customize SimpQ's behavior — such as the maximum filter nesting level — by configuring the `SimpQOptions` class using either configuration binding or direct code-based setup:
+This enables nested logical conditions (`and`, `or`) and flexible comparisons (`equals`, `less`, `in`, etc.) to be parsed from HTTP requests.
+
+### Optional: Customize SimpQ with `SimpQOptions`
+
+You can customize SimpQ behavior by configuring the `SimpQOptions` class. This can be done via configuration binding:
 
 ```csharp
 builder.Services.Configure<SimpQOptions>(
     builder.Configuration.GetSection("SimpQ"));
 ```
 
-> The default value of `MaxFilterNestingLevel` is **2**. You can increase this limit if your application needs to support more deeply nested filter conditions.
+Or directly in code:
+
+```csharp
+builder.Services.Configure<SimpQOptions>(options => {
+    options.MaxFilterNestingLevel = 3;
+});
+```
+
+#### SimpQOptions
+
+The `SimpQOptions` class allows you to customize global behavior of SimpQ at runtime.
+
+```csharp
+public sealed class SimpQOptions {
+    public byte MaxFilterNestingLevel { get; set; } = 2;
+}
+```
+
+> ℹ️ `MaxFilterNestingLevel` defines how deep nested `FilterGroup` logic (e.g., `and`, `or`) is allowed.  
+> The default is **2**, which supports moderate complexity. You may increase or reduce this limit as needed.
 
 # Usage
 
