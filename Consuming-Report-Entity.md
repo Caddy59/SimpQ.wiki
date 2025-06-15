@@ -53,3 +53,63 @@ public async Task<KeysetPagedQueryResult<Invoice>> GetKeyset(KeysetPagedQueryPar
     return await reportQueryRaw.ExecuteKeysetPagedQueryAsync<Invoice>(rawQuery, request, cancellationToken: cancellationToken);
 }
 ```
+
+# Methods and Overloads
+
+## `ExecuteQueryAsync<TEntity>(string rawQuery, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Executes a non-paginated query and returns all matching records.
+
+```csharp
+Task<QueryResult<TEntity>> ExecuteQueryAsync<TEntity>(string rawQuery, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+- `rawQuery`: A SQL `SELECT` query string to be executed.
+- `queryParams`: A `QueryParams` object containing filters, ordering, and selected fields.
+- `timeout`: Optional command timeout in milliseconds. Default is `30000` (30 seconds).
+- `cancellationToken`: Optional `CancellationToken` to cancel the operation.
+
+## `ExecuteQueryAsync<TEntity>(string rawQuery, string rawInitSql, QueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+
+## `ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Executes an offset-based paginated query.
+
+```csharp
+Task<OffsetPagedQueryResult<TEntity>> ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+- `rawQuery`: A SQL `SELECT` query string to be executed.
+- `queryParams`: A `OffsetPagedQueryParams` object containing filters, ordering, and selected fields.
+- `limit`: Optional maximum number of rows per query Default is `10000`.
+- `timeout`: Optional command timeout in milliseconds. Default is `30000` (30 seconds).
+- `cancellationToken`: Optional `CancellationToken` to cancel the operation.
+
+## `ExecuteOffsetPagedQueryAsync<TEntity>(string rawQuery, string rawInitSql, OffsetPagedQueryParams queryParams, int limit = 10000, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+
+## `ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Executes an offset-based paginated query.
+
+```csharp
+Task<KeysetPagedQueryResult<TEntity>> ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+- `rawQuery`: A SQL `SELECT` query string to be executed.
+- `queryParams`: A `KeysetPagedQueryParams` object containing filters, ordering, and selected fields.
+- `timeout`: Optional command timeout in milliseconds. Default is `30000` (30 seconds).
+- `cancellationToken`: Optional `CancellationToken` to cancel the operation.
+
+## `ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, string rawInitSql, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
+
+Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
