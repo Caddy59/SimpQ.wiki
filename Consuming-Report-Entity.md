@@ -113,3 +113,41 @@ Task<KeysetPagedQueryResult<TEntity>> ExecuteKeysetPagedQueryAsync<TEntity>(stri
 ## `ExecuteKeysetPagedQueryAsync<TEntity>(string rawQuery, string rawInitSql, KeysetPagedQueryParams queryParams, int timeout = 30000, CancellationToken cancellationToken = default)`
 
 Same as above, but executes an optional initialization script (e.g., CTE or temp table setup) before the main query.
+
+## Request Models
+
+SimpQ query methods accept structured request models that allow you to dynamically define filters, ordering, selected fields, and pagination. These models can be composed from the client (e.g., a frontend app) and serialized as JSON in an HTTP request.
+
+### `QueryParams`
+
+Base model used across all request types.
+
+```csharp
+public record QueryParams {
+    public List<Select>? Select { get; set; }
+    public FilterGroup? Filters { get; set; }
+    public List<Order>? Order { get; set; }
+}
+```
+
+| Property  | Type              | Description                                                                 |
+|-----------|-------------------|-----------------------------------------------------------------------------|
+| `Select`  | `List<Select>?`   | Optional. Specifies which fields to include in the SQL `SELECT` clause.     |
+| `Filters` | `FilterGroup?`    | Optional. Logical grouping of one or more filters. Supports nesting.        |
+| `Order`   | `List<Order>?`    | Optional. One or more field-level ordering instructions.                    |
+
+### `OffsetPagedQueryParams`
+
+
+```csharp
+public sealed record OffsetPagedQueryParams : QueryParams {
+    public int Page { get; set; } = 1;
+    public int PageSize { get; set; } = 25;
+}
+```
+
+### `KeysetPagedQueryParams`
+
+```csharp
+
+```
