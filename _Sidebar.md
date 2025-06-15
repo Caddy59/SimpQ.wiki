@@ -11,3 +11,11 @@
   - [Attributes](Configuring-Report-Entity#attributes)
   - [Offset-based pagination example](Configuring-Report-Entity#offset-based-pagination-example)
   - [Keyset-based pagination example](Configuring-Report-Entity#keyset-based-pagination-example)
+
+- **[Consuming Report Entity](Consuming-Report-Entity)**
+  - [Dependency Injection](Consuming-Report-Entity#dependency-injection)
+  - [Offset-based Pagination](Consuming-Report-Entity#offset-based-pagination)
+  - [Keyset-based Pagination](Consuming-Report-Entity#keyset-based-pagination)
+  - [Methods and Overloads](Consuming-Report-Entity#methods-and-overloads)
+  - [Request Models](Consuming-Report-Entity#request-models)
+  - [Response Models](Consuming-Report-Entity#response-models)
