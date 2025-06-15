@@ -1,8 +1,6 @@
-# Querying Report Entity
-
 SimpQ supports dynamic filtering, ordering, selection, and pagination using a compact and extensible format.
 
-## Request Format
+# Request Format
 
 All query types (basic, offset, and keyset) are based on the same core structure:
 
@@ -20,17 +18,17 @@ All query types (basic, offset, and keyset) are based on the same core structure
 }
 ```
 
-## Filter Structure
+# Filter Structure
 
 Filters are defined using a recursive format:
 
-### `FilterCondition`
+## `FilterCondition`
 
 ```json
 { "field": "Email", "operator": "is_null" }
 ```
 
-### `FilterGroup`
+## `FilterGroup`
 
 ```json
 {
@@ -50,9 +48,9 @@ Filters are defined using a recursive format:
 
 Filter nesting is controlled by the `MaxFilterNestingLevel` option (default: 2).
 
-### Supported Filter Operators
+## Supported Filter Operators
 
-#### Comparison Operators
+### Comparison Operators
 
 | Operator         | Description                      | Value Required | Supported Types           | Notes                                                    |
 |------------------|----------------------------------|----------------|----------------------------|----------------------------------------------------------|
@@ -81,14 +79,14 @@ Filter nesting is controlled by the `MaxFilterNestingLevel` option (default: 2).
 > - **boolean**: `bool`
 > - **guid**: `Guid`
 
-#### Logical Operators
+### Logical Operators
 
 | Operator | Description              |
 |----------|--------------------------|
 | `and`    | Combine multiple filters |
 | `or`     | Alternative filters      |
 
-## Ordering
+# Ordering
 
 Ordering instructions are sent as a list of fields:
 
@@ -102,14 +100,14 @@ Ordering instructions are sent as a list of fields:
 - Fields must be marked with `[AllowedToOrder]`.
 - Default direction is `"asc"` if omitted.
 
-### Sort Directions
+## Sort Directions
 
 | Operator   | Description       |
 |------------|------------------|
 | `asc`      | Ascending order   |
 | `desc`     | Descending order  |
 
-## Selecting Fields
+# Selecting Fields
 
 You can reduce the result payload by specifying which fields to return:
 
@@ -126,9 +124,9 @@ If omitted, **all columns** (those decorated with `[Column]`) will be returned.
 > ⚠️ When you select only a subset of fields, any property **not included** in the `select` list will be populated with its **default value** (e.g., `null` for reference types, `0` for numbers, `false` for booleans).  
 > These properties are not removed from the result — they are returned as part of the object, but uninitialized.
 
-## Examples
+# Examples
 
-### Offset-based query
+## Offset-based query
 
 This query searches for customers whose name contains "John" and have at least 100 loyalty points. It sorts results by creation date in descending order and fetches the first page of 10 results.
 
@@ -149,7 +147,7 @@ This query searches for customers whose name contains "John" and have at least 1
 }
 ```
 
-### Keyset-based query
+## Keyset-based query
 
 This query retrieves customers whose email is not null, sorted by `CreatedAt` in descending order. It uses a keyset pagination cursor (`next`) pointing to the last seen `CreatedAt` value from the previous page.
 
