@@ -23,3 +23,18 @@
   - [Methods and Overloads](Consuming-Report-Entity#methods-and-overloads)
   - [Request Models](Consuming-Report-Entity#request-models)
   - [Response Models](Consuming-Report-Entity#response-models)
+
+- **[Querying Report Entity](Querying-Report-Entity)**
+  - [Request Format](Querying-Report-Entity#request-format)
+  - [Filter Structure](Querying-Report-Entity#filter-structure)
+    - [FilterCondition](Querying-Report-Entity#filtercondition)
+    - [FilterGroup](Querying-Report-Entity#filtergroup)
+    - [Supported Filter Operators](Querying-Report-Entity#supported-filter-operators)
+      - [Comparison Operators](Querying-Report-Entity#comparison-operators)
+      - [Logical Operators](Querying-Report-Entity#logical-operators)
+  - [Ordering](Querying-Report-Entity#ordering)
+    - [Sort Directions](Querying-Report-Entity#sort-directions)
+  - [Selecting Fields](Querying-Report-Entity#selecting-fields)
+  - [Examples](Querying-Report-Entity#examples)
+    - [Offset-based query](Querying-Report-Entity#offset-based-query)
+    - [Keyset-based query](Querying-Report-Entity#keyset-based-query)
