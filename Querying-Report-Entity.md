@@ -124,6 +124,33 @@ If omitted, **all columns** (those decorated with `[Column]`) will be returned.
 > ⚠️ When you select only a subset of fields, any property **not included** in the `select` list will be populated with its **default value** (e.g., `null` for reference types, `0` for numbers, `false` for booleans).  
 > These properties are not removed from the result — they are returned as part of the object, but uninitialized.
 
+# Pagination Modes
+
+SimpQ supports two types of pagination: **offset-based** and **keyset-based**. Each has different characteristics and requirements depending on the use case.
+
+## Offset-based Pagination
+
+Offset-based pagination is ideal when users need to jump between arbitrary pages (e.g., page 5, page 10). It's simple to implement but may become inefficient for large datasets due to skipped rows.
+
+**Additional fields required:**
+
+- `page` (int): 1-based index of the page to retrieve.
+- `pageSize` (int): Number of results per page.
+
+> ⚠️ Requires at least one field to be decorated with `[DefaultOrder]` in the report entity class.
+
+## Keyset-based Pagination
+
+Keyset-based pagination (also known as cursor-based) is recommended when you need stable and efficient paging through large, sorted datasets. It uses the values of key fields to determine the position of the next page.
+
+**Additional fields required:**
+
+- `next` (object): Dictionary of the last seen key values from the previous page.
+- `isDescending` (bool): Defines sort direction. Default is `true`.
+- `pageSize` (int): Number of results per page.
+
+> ⚠️ Requires at least one field to be decorated with `[KeysetPaginationKey]`. Multiple keys can be defined using the `priority` property to specify order.
+
 # Examples
 
 ## Offset-based query
