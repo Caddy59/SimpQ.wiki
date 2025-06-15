@@ -19,13 +19,13 @@ Use ExecuteOffsetPagedQueryAsync<TEntity>() when paginating by page number and s
 public async Task<OffsetPagedQueryResult<Invoice>> GetOffset(OffsetPagedQueryParams request, CancellationToken cancellationToken = default) {
     var rawQuery = """
         SELECT
-            id.Id AS [TransactionId],
-            ih.[Date],
-            ih.CashierName,
-            id.ProductName,
-            id.Price
-        FROM InvoiceHeader ih
-        INNER JOIN InvoiceDetail id ON ih.Id = id.InvoiceHeaderId
+            c.Id,
+            CONCAT_WS(' ', c.FirstName, c.LastName) [FullName],
+            c.Address,
+            c.EmailAddress [Email],
+            c.Created [CreatedAt],
+            c.LoyaltyPoints
+        FROM dbo.Customers c
     """;
 
     return await reportQueryRaw.ExecuteOffsetPagedQueryAsync<Invoice>(rawQuery, request, cancellationToken: cancellationToken);
@@ -41,13 +41,13 @@ Use ExecuteKeysetPagedQueryAsync<TEntity>() to paginate by position using stable
 public async Task<KeysetPagedQueryResult<Invoice>> GetKeyset(KeysetPagedQueryParams request, CancellationToken cancellationToken = default) {
     var rawQuery = """
         SELECT
-            id.Id AS [TransactionId],
-            ih.[Date],
-            ih.CashierName,
-            id.ProductName,
-            id.Price
-        FROM InvoiceHeader ih
-        INNER JOIN InvoiceDetail id ON ih.Id = id.InvoiceHeaderId
+            c.Id,
+            CONCAT_WS(' ', c.FirstName, c.LastName) [FullName],
+            c.Address,
+            c.EmailAddress [Email],
+            c.Created [CreatedAt],
+            c.LoyaltyPoints
+        FROM dbo.Customers c
     """;
 
     return await reportQueryRaw.ExecuteKeysetPagedQueryAsync<Invoice>(rawQuery, request, cancellationToken: cancellationToken);
